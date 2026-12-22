@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nowoczesne strony internetowe dla małych firm w całej Polsce. Przejrzysta oferta, wersja mobilna i łatwy kontakt.">
+  <meta name="theme-color" content="#111827">
+  <title>WebStart Polska — strony internetowe dla firm</title>
+  <style>
+    :root{--ink:#111827;--muted:#64748b;--red:#e23b45;--pale:#f5f7fb;--line:#e5e9f0;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .top{background:var(--ink);color:#fff}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}.mark{width:38px;height:38px;border-radius:11px;background:var(--red);display:grid;place-items:center;font-size:19px;font-weight:900}
+    .navlinks{display:flex;gap:26px;color:#d4d9e2;font-size:14px}.navlinks a:hover{color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:10px;background:var(--red);color:#fff;font-weight:750;border:0;cursor:pointer;transition:.2s}
+    .btn:hover{background:#c92e39;transform:translateY(-1px)}.btn.ghost{background:transparent;border:1px solid #ffffff55}
+    .hero{background:radial-gradient(ellipse at 80% 10%,#29364d 0,transparent 42%),var(--ink);color:#fff;padding:82px 0 90px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+    .eyebrow{color:#ff9299;text-transform:uppercase;letter-spacing:1.7px;font-size:12px;font-weight:800}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-2px;margin:17px 0 22px}
+    .hero p{font-size:18px;color:#cbd3df;max-width:570px;margin:0 0 30px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .mock{background:#fff;border-radius:18px;padding:17px;box-shadow:0 25px 70px #0005;color:var(--ink);transform:rotate(1deg)}
+    .mockbar{display:flex;gap:5px;padding:2px 0 14px}.dot{width:8px;height:8px;border-radius:50%;background:#d6dbe4}
+    .mocksite{border-radius:11px;background:#f3f5f9;padding:22px;min-height:265px}
+    .mockbrand{font-size:12px;font-weight:900;color:#27364c}.mocktitle{font-size:25px;line-height:1.15;font-weight:850;margin:30px 0 10px;max-width:260px}
+    .mocktext{font-size:11px;color:#697586}.mockbutton{display:inline-block;background:var(--red);color:#fff;padding:8px 12px;border-radius:6px;font-size:10px;margin-top:16px}
+    .mockcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:19px}.mockcards span{height:48px;border-radius:7px;background:#fff;border:1px solid #e6e9ef}
+    section{padding:78px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.section-head h2{font-size:clamp(29px,3vw,40px);letter-spacing:-1px;line-height:1.15;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:16px;padding:25px;background:#fff}.ico{width:44px;height:44px;border-radius:12px;background:#fff0f1;color:var(--red);display:grid;place-items:center;font-size:21px}
+    .card h3{margin:17px 0 7px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .band{background:var(--pale)}.price{font-size:37px;font-weight:850;letter-spacing:-1.5px;margin:12px 0}.price small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+    .price-card{max-width:700px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+    .price-card ul{padding-left:19px;color:var(--muted);font-size:14px}.note{font-size:12px;color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.stepnum{font-size:13px;font-weight:850;color:var(--red);letter-spacing:1px}.step h3{margin:8px 0}.step p{margin:0;color:var(--muted);font-size:14px}
+    .contact{background:var(--ink);color:#fff}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}.contact p{color:#cbd3df}.contact .section-head{text-align:left;margin:0}
+    form{background:#fff;color:var(--ink);padding:25px;border-radius:16px}.field{margin-bottom:14px}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:12px;border:1px solid #dce1e9;border-radius:8px;font:inherit;font-size:14px}textarea{min-height:105px;resize:vertical}
+    form .btn{width:100%;font:inherit;font-weight:750}.formhint{font-size:11px;color:#64748b;margin:10px 0 0}
+    footer{padding:25px 0;background:#0b1220;color:#aab4c3;font-size:12px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:800px){.hero-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:62px 0}.mock{max-width:520px}.cards,.steps{grid-template-columns:1fr}.navlinks{display:none}.price-card{grid-template-columns:1fr}.price-card .btn{justify-self:start}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="WebStart Polska — strona główna"><span class="mark">W</span><span>WebStart Polska</span></a>
+      <nav class="navlinks" aria-label="Nawigacja"><a href="#uslugi">Usługi</a><a href="#oferta">Cennik</a><a href="#jak">Jak działamy</a><a href="#kontakt">Kontakt</a></nav>
+      <a class="btn" href="#kontakt">Bezpłatna wycena</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Strony internetowe dla firm</div>
+          <h1>Twoja firma.<br>Twoja strona.<br><span style="color:#ff9299">Więcej możliwości.</span></h1>
+          <p>Tworzymy przejrzyste, nowoczesne strony internetowe, które pomagają klientom poznać Twoją ofertę i szybko się z Tobą skontaktować.</p>
+          <div class="hero-actions"><a class="btn" href="#kontakt">Zapytaj o stronę</a><a class="btn ghost" href="#uslugi">Poznaj ofertę</a></div>
+        </div>
+        <div class="mock" aria-label="Przykładowy podgląd strony internetowej">
+          <div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+          <div class="mocksite">
+            <div class="mockbrand">TWOJA FIRMA</div>
+            <div class="mocktitle">Dobra usługa zaczyna się od dobrego kontaktu.</div>
+            <div class="mocktext">Przedstaw swoją ofertę klientom w prosty i profesjonalny sposób.</div>
+            <span class="mockbutton">Skontaktuj się</span>
+            <div class="mockcards"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="uslugi">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Co przygotujemy</div><h2>Strona dopasowana do Twojej firmy</h2><p>Pomagamy małym firmom zaprezentować usługi, pokazać realizacje i ułatwić klientom kontakt.</p></div>
+        <div class="cards">
+          <article class="card"><div class="ico">▣</div><h3>Strona firmowa</h3><p>Oferta, opis firmy, zdjęcia, dane kontaktowe i czytelna prezentacja usług.</p></article>
+          <article class="card"><div class="ico">▤</div><h3>Wersja mobilna</h3><p>Układ dopasowany do telefonów, tabletów i komputerów.</p></article>
+          <article class="card"><div class="ico">✉</div><h3>Kontakt i zapytania</h3><p>Widoczne dane kontaktowe oraz wygodne przyciski zachęcające do kontaktu.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="oferta">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Przejrzysta oferta</div><h2>Prosty start w internecie</h2><p>Zakres i ostateczna cena są potwierdzane przed rozpoczęciem realizacji.</p></div>
+        <div class="price-card">
+          <div><div class="eyebrow">Pakiet Start</div><div class="price">od 790 zł <small>/ projekt</small></div>
+            <ul><li>Jedna strona z sekcjami o firmie i usługach</li><li>Projekt responsywny — telefon i komputer</li><li>Przyciski kontaktowe i formularz — po konfiguracji</li><li>Podstawowa struktura SEO</li><li>Jedna runda poprawek</li></ul>
+            <p class="note">Domena, hosting, płatne narzędzia, dodatkowe funkcje i treści specjalistyczne mogą być wyceniane osobno.</p>
+          </div>
+          <a class="btn" href="#kontakt">Poproś o wycenę</a>
+        </div>
+      </div>
+    </section>
+    <section id="jak">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Współpraca</div><h2>Od pomysłu do gotowej strony</h2><p>Jasny proces i zakres ustalony przed rozpoczęciem pracy.</p></div>
+        <div class="steps">
+          <div class="step"><div class="stepnum">01 / ROZMOWA</div><h3>Poznajemy Twoją firmę</h3><p>Ustalamy cel strony, usługi, materiały i potrzebne funkcje.</p></div>
+          <div class="step"><div class="stepnum">02 / PROJEKT</div><h3>Przygotowujemy układ</h3><p>Pokazujemy propozycję wyglądu i wprowadzamy uzgodnione poprawki.</p></div>
+          <div class="step"><div class="stepnum">03 / PUBLIKACJA</div><h3>Uruchamiamy stronę</h3><p>Po akceptacji i konfiguracji domeny oraz hostingu publikujemy gotowy projekt.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="kontakt">
+      <div class="wrap contact-grid">
+        <div class="section-head">
+          <div class="eyebrow">Porozmawiajmy</div><h2>Opowiedz nam o swojej firmie</h2>
+          <p>Wyślij krótką wiadomość. Wrócimy z pytaniami i wstępną wyceną projektu.</p>
+          <p><strong>WebStart Polska</strong><br>Obsługa klientów na terenie całej Polski</p>
+          <p><strong>Telefon:</strong> <a href="tel:+48576595787">576 595 787</a><br><strong>E-mail:</strong> <a href="mailto:hach.zapad940411@gmail.com">hach.zapad940411@gmail.com</a></p>
+        </div>
+        <form id="contactForm">
+          <div class="field"><label for="name">Imię i nazwisko</label><input id="name" name="name" autocomplete="name" required placeholder="Jak się nazywasz?"></div>
+          <div class="field"><label for="company">Nazwa firmy</label><input id="company" name="company" placeholder="Nazwa Twojej firmy"></div>
+          <div class="field"><label for="email">Adres e-mail</label><input id="email" name="email" type="email" required placeholder="twoj@email.pl"></div>
+          <div class="field"><label for="message">Czego potrzebujesz?</label><textarea id="message" name="message" required placeholder="Napisz kilka słów o swojej firmie i stronie..."></textarea></div>
+          <button class="btn" type="submit">Przygotuj wiadomość</button>
+          <p class="formhint">Wersja demonstracyjna: przycisk otworzy program pocztowy.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> WebStart Polska</span><span>Strony internetowe dla małych firm w Polsce</span></div></footer>
+  <script>
+    const CONTACT_EMAIL = "hach.zapad940411@gmail.com";
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const d = new FormData(this);
+      const subject = encodeURIComponent("Zapytanie o stronę — " + d.get("company"));
+      const body = encodeURIComponent("Imię i nazwisko: " + d.get("name") + "\nFirma: " + d.get("company") + "\nE-mail: " + d.get("email") + "\n\nWiadomość:\n" + d.get("message"));
+      window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
